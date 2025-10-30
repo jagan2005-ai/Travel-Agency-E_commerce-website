@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Odisha - Travel Agency</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="style.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+      
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Loading Screen -->
+  <div class="loading" id="loading">
+   <div class="spinner"></div>
+  </div><!-- Navigation -->
+  <nav class="navbar">
+   <div class="nav-container">
+    <div class="logo" id="site-title">
+     Explore Odisha
+    </div>
+    <ul class="nav-links">
+     <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+     <li><a href="#" onclick="showPage('destinations')" class="nav-link">Destinations</a></li>
+     <li><a href="#" onclick="showPage('packages')" class="nav-link">Packages</a></li>
+     <li><a href="#" onclick="showPage('about')" class="nav-link">About Us</a></li>
+     <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-menu"><span></span> <span></span> <span></span>
+    </div>
+   </div>
+  </nav><!-- Page Container -->
+  <div class="page-container"><!-- Home Page -->
+   <div class="page active" id="home-page">
+    <section class="hero">
+     <div class="hero-content">
+      <h1 class="hero-title" id="hero-title">Discover the Mystical Beauty of Odisha</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Journey through ancient temples, pristine beaches, and untamed wilderness</p>
+      <div class="search-container"><input type="text" class="search-box" id="search-input" placeholder="Search destinations in Odisha..."> <button class="search-btn" onclick="searchDestination()">Search</button>
+      </div>
+     </div><!-- Search Results -->
+     <div class="search-results" id="search-results"></div>
+    </section>
+   </div><!-- Destinations Page -->
+   <div class="page" id="destinations-page">
+    <section class="content-section">
+     <div class="container">
+      <h2 class="section-title">🏖 Popular Destinations</h2>
+      <div class="destinations-grid">
+       <div class="destination-item" onclick="searchSpecific('puri')">
+        <div class="destination-image">
+         <img src="jagannath-puri-temple.jpg" alt="Jagannath Temple Puri">
+        </div>
+        <div class="destination-content">
+         <h3>Jagannath Temple Puri </h3>
+         <p>Sacred city famous for Jagannath Temple and golden sandy beaches. A perfect blend of spirituality and natural beauty.</p>
+         <div class="destination-price">
+          From ₹2,500/person
+         </div>
+        </div>
+       </div>
+       <div class="destination-item" onclick="searchSpecific('konark')">
+        <div class="destination-image">
+         <img src="konark.webp" alt="Konark Sun Temple">
+        </div>
+        <div class="destination-content">
+         <h3>Konark Sun Temple</h3>
+         <p>UNESCO World Heritage Site showcasing magnificent Kalinga architecture and ancient stone craftsmanship.</p>
+         <div class="destination-price">
+          From ₹1,800/person
+         </div>
+        </div>
+       </div>
+       <div class="destination-item" onclick="searchSpecific('chilika')">
+        <div class="destination-image">
+         <img src="chilika-lake.jpg" alt="Chilika Lake">
+        </div>
+        <div class="destination-content">
+         <h3>Chilika Lake</h3>
+         <p>Asia's largest brackish water lagoon, home to migratory birds and playful dolphins.</p>
+         <div class="destination-price">
+          From ₹3,200/person
+         </div>
+        </div>
+       </div>
+       <div class="destination-item" onclick="searchSpecific('similipal')">
+        <div class="destination-image">
+         <img src="similipal.jpg" alt="Similipal National Park">
+        </div>
+        <div class="destination-content">
+         <h3>Similipal National Park</h3>
+         <p>Tiger reserve with lush forests, cascading waterfalls, and diverse wildlife for nature enthusiasts.</p>
+         <div class="destination-price">
+          From ₹4,500/person
+         </div>
+        </div>
+       </div>
+       <div class="destination-item" onclick="searchSpecific('daringbadi')">
+        <div class="destination-image">
+         <img src="Daringibadi.jpg" alt="Daringbadi Hills">
+        </div>
+        <div class="destination-content">
+         <h3>Daringbadi</h3>
+         <p>Known as the 'Kashmir of Odisha' for its cool climate and breathtaking hill station beauty.</p>
+         <div class="destination-price">
+          From ₹3,800/person
+         </div>
+        </div>
+       </div>
+       <div class="destination-item" onclick="searchSpecific('bhubaneswar')">
+        <div class="destination-image">
+         <img src="bhubaneswar.jpg" alt="Bhubaneswar Temples">
+        </div>
+        <div class="destination-content">
+         <h3>Bhubaneswar</h3>
+         <p>Temple city with over 500 ancient temples showcasing rich architectural heritage and culture.</p>
+         <div class="destination-price">
+          From ₹2,200/person
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Packages Page -->
+   <div class="page" id="packages-page">
+    <section class="content-section">
+     <div class="container">
+      <h2 class="section-title">✈ Travel Packages</h2>
+      <div class="packages-grid">
+       <div class="package-card">
+        <div class="package-header">
+         <h3 class="package-title">Golden Triangle</h3>
+         <div class="package-price">
+          ₹12,999
+         </div>
+         <p class="package-duration">5 Days / 4 Nights</p>
+        </div>
+        <ul class="package-features">
+         <li>Puri - Konark - Bhubaneswar Circuit</li>
+         <li>4-star hotel accommodation</li>
+         <li>All meals included</li>
+         <li>AC transportation</li>
+         <li>Professional guide</li>
+         <li>Temple visits &amp; beach activities</li>
+         <li>Cultural performances</li>
+        </ul><button class="book-btn" onclick="bookPackage('Golden Triangle')">Book Now</button>
+       </div>
+       <div class="package-card">
+        <div class="package-header">
+         <h3 class="package-title">Wildlife Adventure</h3>
+         <div class="package-price">
+          ₹18,999
+         </div>
+         <p class="package-duration">7 Days / 6 Nights</p>
+        </div>
+        <ul class="package-features">
+         <li>Similipal - Chilika - Bhitarkanika</li>
+         <li>Jungle resort accommodation</li>
+         <li>Safari &amp; boat rides</li>
+         <li>Bird watching tours</li>
+         <li>Photography sessions</li>
+         <li>Nature walks &amp; trekking</li>
+         <li>Wildlife expert guide</li>
+        </ul><button class="book-btn" onclick="bookPackage('Wildlife Adventure')">Book Now</button>
+       </div>
+       <div class="package-card">
+        <div class="package-header">
+         <h3 class="package-title">Cultural Heritage</h3>
+         <div class="package-price">
+          ₹15,999
+         </div>
+         <p class="package-duration">6 Days / 5 Nights</p>
+        </div>
+        <ul class="package-features">
+         <li>Bhubaneswar - Puri - Konark Heritage</li>
+         <li>Heritage hotel stays</li>
+         <li>Temple architecture tours</li>
+         <li>Cultural performances</li>
+         <li>Local craft workshops</li>
+         <li>Traditional Odia cuisine</li>
+         <li>Historical site visits</li>
+        </ul><button class="book-btn" onclick="bookPackage('Cultural Heritage')">Book Now</button>
+       </div>
+       <div class="package-card">
+        <div class="package-header">
+         <h3 class="package-title">Beach &amp; Hills</h3>
+         <div class="package-price">
+          ₹16,999
+         </div>
+         <p class="package-duration">8 Days / 7 Nights</p>
+        </div>
+        <ul class="package-features">
+         <li>Puri - Daringbadi - Gopalpur</li>
+         <li>Beach &amp; hill resort stays</li>
+         <li>Water sports activities</li>
+         <li>Hill station exploration</li>
+         <li>Coffee plantation tours</li>
+         <li>Sunset &amp; sunrise viewings</li>
+         <li>Adventure activities</li>
+        </ul><button class="book-btn" onclick="bookPackage('Beach &amp; Hills')">Book Now</button>
+       </div>
+      </div>
+     </div>
+    </section><!-- Customer Reviews -->
+    <section class="content-section">
+     <div class="container">
+      <h2 class="section-title">💬 Customer Reviews</h2>
+      <div class="reviews-grid">
+       <div class="review-card">
+        <div class="stars">
+         ⭐⭐⭐⭐⭐
+        </div>
+        <p class="review-text">"Absolutely magical experience! The Golden Triangle package was perfectly organized. The temples of Bhubaneswar and the sunrise at Puri beach were unforgettable moments."</p>
+        <div class="reviewer">
+         Priya Sharma
+        </div>
+        <div class="reviewer-location">
+         Mumbai, Maharashtra
+        </div>
+       </div>
+       <div class="review-card">
+        <div class="stars">
+         ⭐⭐⭐⭐⭐
+        </div>
+        <p class="review-text">"Chilika Lake was breathtaking! We saw dolphins dancing in the water and countless migratory birds. The boat ride was peaceful and our guide was incredibly knowledgeable."</p>
+        <div class="reviewer">
+         Rajesh Kumar
+        </div>
+        <div class="reviewer-location">
+         Delhi, NCR
+        </div>
+       </div>
+       <div class="review-card">
+        <div class="stars">
+         ⭐⭐⭐⭐⭐
+        </div>
+        <p class="review-text">"Similipal National Park exceeded all expectations. Amazing wildlife sightings including tigers and elephants. The accommodation was comfortable and the food was delicious!"</p>
+        <div class="reviewer">
+         Anita Patel
+        </div>
+        <div class="reviewer-location">
+         Bangalore, Karnataka
+        </div>
+       </div>
+       <div class="review-card">
+        <div class="stars">
+         ⭐⭐⭐⭐⭐
+        </div>
+        <p class="review-text">"Daringbadi's cool climate was a perfect escape from the city heat. The coffee plantations and hill views were stunning. Highly recommend for nature lovers!"</p>
+        <div class="reviewer">
+         Vikram Singh
+        </div>
+        <div class="reviewer-location">
+         Jaipur, Rajasthan
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- About Page -->
+   <div class="page" id="about-page">
+    <section class="content-section">
+     <div class="container">
+      <h2 class="section-title">About Explore Odisha</h2>
+      <div class="about-content">
+       <p class="about-text">Welcome to Explore Odisha, your gateway to discovering the hidden gems of India's best-kept secret. With over a decade of experience in curating unforgettable travel experiences, we specialize in showcasing the rich cultural heritage, stunning natural beauty, and warm hospitality that Odisha offers.</p>
+       <p class="about-text">From the sacred temples of Bhubaneswar to the pristine beaches of Puri, from the wildlife sanctuaries of Similipal to the serene waters of Chilika Lake, we craft personalized journeys that create lasting memories. Our expert local guides and carefully selected accommodations ensure you experience the authentic essence of Odisha.</p>
+       <div class="stats-grid">
+        <div class="stat-item"><span class="stat-number">10+</span>
+         <div class="stat-label">
+          Years Experience
+         </div>
+        </div>
+        <div class="stat-item"><span class="stat-number">5000+</span>
+         <div class="stat-label">
+          Happy Travelers
+         </div>
+        </div>
+        <div class="stat-item"><span class="stat-number">50+</span>
+         <div class="stat-label">
+          Destinations
+         </div>
+        </div>
+        <div class="stat-item"><span class="stat-number">24/7</span>
+         <div class="stat-label">
+          Support
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Contact Page -->
+   <div class="page" id="contact-page">
+    <section class="content-section">
+     <div class="container">
+      <h2 class="section-title">📞 Contact Us</h2>
+      <form class="contact-form" onsubmit="submitForm(event)">
+       <div class="form-group"><label for="name">Full Name</label> <input type="text" id="name" name="name" required placeholder="Enter your full name">
+       </div>
+       <div class="form-group"><label for="email">Email Address</label> <input type="email" id="email" name="email" required placeholder="Enter your email address">
+       </div>
+       <div class="form-group"><label for="phone">Phone Number</label> <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+       </div>
+       <div class="form-group"><label for="destination">Preferred Destination</label> <input type="text" id="destination" name="destination" placeholder="e.g., Puri, Konark, Chilika Lake">
+       </div>
+       <div class="form-group"><label for="message">Message</label> <textarea id="message" name="message" rows="5" placeholder="Tell us about your travel preferences and requirements..."></textarea>
+       </div><button type="submit" class="submit-btn" id="submit-btn">Send Inquiry</button>
+      </form>
+     </div>
+    </section>
+   </div>
+  </div><!-- Footer -->
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-section">
+     <h3>Quick Links</h3>
+     <ul>
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('destinations')">Destinations</a></li>
+      <li><a onclick="showPage('packages')">Packages</a></li>
+      <li><a onclick="showPage('about')">About Us</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Popular Destinations</h3>
+     <ul>
+      <li><a onclick="searchSpecific('puri')">Puri Beach</a></li>
+      <li><a onclick="searchSpecific('konark')">Konark Sun Temple</a></li>
+      <li><a onclick="searchSpecific('chilika')">Chilika Lake</a></li>
+      <li><a onclick="searchSpecific('similipal')">Similipal National Park</a></li>
+      <li><a onclick="searchSpecific('daringbadi')">Daringbadi Hills</a></li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Contact Info</h3>
+     <p>📧 jaganbisoyi2005@gmail.com</p>
+     <p>📞 +91 98765 43210</p>
+     <p>📍 Bhubaneswar, Odisha 751001</p>
+     
+    </div>
+    <div class="footer-section">
+     <h3>Travel Packages</h3>
+     <ul>
+      <li><a onclick="bookPackage('Golden Triangle')">Golden Triangle</a></li>
+      <li><a onclick="bookPackage('Wildlife Adventure')">Wildlife Adventure</a></li>
+      <li><a onclick="bookPackage('Cultural Heritage')">Cultural Heritage</a></li>
+      <li><a onclick="bookPackage('Beach &amp; Hills')">Beach &amp; Hills</a></li>
+     </ul>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <div class="social-links">
+      <a href="https://facebook.com/exploreodisha" target="_blank" rel="noopener noreferrer" title="Facebook">
+       <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://instagram.com/exploreodisha" target="_blank" rel="noopener noreferrer" title="Instagram">
+       <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://twitter.com/exploreodisha" target="_blank" rel="noopener noreferrer" title="Twitter">
+       <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://youtube.com/exploreodisha" target="_blank" rel="noopener noreferrer" title="YouTube">
+       <i class="fab fa-youtube"></i>
+      </a>
+     </div>
+    <p>© 2024 Explore Odisha. All rights reserved. | Crafted with ❤ for travelers</p>
+   </div>
+  </footer>
+  
+
+       
+
+
+  
+ 
+ <script src="app.js"></script>
+ </body>
+</html>
